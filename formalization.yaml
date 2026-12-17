@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1156 (second question): anti-concentration of the chromatic number of G(n, 1/2)"
+  description: >-
+    A Lean 4 formalization, with Mathlib, of the second question of Erdős Problem 1156 as
+    formalized by Left to Solve (OMA.S_erdos_1156.main): there exists a function ω : ℕ → ℝ
+    with ω(n) → ∞ such that for every f : ℕ → ℝ, eventually
+    ℙ(|χ(G(n, 1/2)) - f(n)| < ω(n)) < 1/2, where G(n, 1/2) is the uniform distribution on
+    simple graphs on Fin n and χ(G) is Mathlib's chromaticNumber converted with ENat.toNat.
+    This is a Lean formalization of this statement, found with AI assistance, with no claim
+    of novelty, priority, or independent derivation. Prior mathematical work by Howe, Huffman,
+    Kohlmeyer, and Kruer (hexagonmath 2611.00582v1, Nov 18, 2026), whose abstract states that
+    it gives the eventual strict half-mass bound asked for in Erdős Problem 1156, is credited
+    in sources below. The first question of Erdős Problem 1156 is not formalized here.
+  authors: ["AvivBinyaminOrly"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["AvivBinyaminOrly"]
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C80", "05C15"]
+
+sources:
+  - title: "Anti-concentration of the chromatic number of a dense random graph"
+    authors:
+      - "Howe"
+      - "Huffman"
+      - "Kohlmeyer"
+      - "Kruer"
+    id: "hexagonmath:2611.00582v1"
+    type: paper
+    relationship: background
+    note: "Posted Nov 18, 2026 (Theorem 1.1), whose abstract states that it gives the eventual strict half-mass bound asked for in Erdős Problem 1156."
+  - title: "Erdős Problem #1156"
+    type: other
+    location: "https://www.erdosproblems.com/1156"
+    relationship: background
+    note: "Entry of the Erdős problems collection (credit: @mgv27)."
+  - title: "Left to Solve submission for Erdős Problem 1156"
+    type: original-proof
+    location: "https://github.com/lefttosolve2/open-math-agents/pull/282481"
+    relationship: other
+    note: "Submitted to Left to Solve (pending) as PR #282481 on lefttosolve2/open-math-agents (Apache-2.0). This repository splits that proof into Lean 4 modules of at most 10,000 lines and ports it from Lean 4.33.1 to Lean 4.35.0."
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/282481"
+    relationship: other
+    note: "Source statement (SHA-256 fc4d5a84...) and Lean 4.33.1 proof submitted to Left to Solve (pending). Challenge.lean retains the venue statement verbatim except for Lean 4 module headers."
+
+status:
+  scope: >-
+    Formalizes OMA.S_erdos_1156.main (the second question of Erdős Problem 1156 as stated by
+    Left to Solve). Challenge.lean states the theorem with the deliberate sorry that Comparator
+    requires; Solution.lean and Erdos1156/*.lean contain no sorry. Submitted to Left to Solve
+    (pending). The first question of Erdős Problem 1156 is not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "OpenAI Codex agents (gpt-6.3-astra) wrote the Lean proof text (the credit record names Codex only for this file)."
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Claude Code agents (claude-opus-5-5) joined and checked the proof and produced the 3-part Lean module split for Palomar."
+    - method: agent
+      models: ["Grok Bot"]
+      framework: "Grok Bot"
+      tool_setup: "Grok Bot ported the 3-part module split from Lean 4.33.1 to Lean 4.35.0 (Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679), updated five Mathlib product-inequality lemma names and main_of_lemmas's explicit type, and ran local build, axiom, and sandbox-free comparator pre-checks."
+  notes: "Author and maintainer: Aviv Orly (@AvivBinyaminOrly). No human wrote the Lean proof text."
+
+fidelity:
+  divergences: >-
+    Challenge.lean keeps the Left to Solve venue statement (OMA.S_erdos_1156.main, chi, probNear,
+    and docstring with erdosproblems.com source and @mgv27 credit) unchanged except for the Lean 4
+    module header lines (module, public import Mathlib, @[expose] public section).
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No human review is recorded. Locally pre-checked on 2026-12-17 at Lean v4.35.0 with Mathlib
+    56a005855ea17e0b0958f73ec801ae140b0a1679: lake build succeeded with 0 errors and 0 sorry
+    outside Challenge.lean; #print axioms OMA.S_erdos_1156.main reported only [propext,
+    Classical.choice, Quot.sound]; and a local sandbox-free pre-check with lake comparator
+    (--inadvisably-no-sandbox) was accepted by the Lean default kernel. Palomar's own sandboxed
+    verification run is authoritative.
+
+alignment:
+  namespace: "OMA.S_erdos_1156"
+  statements:
+    - source: "Left to Solve / open-math-agents statement for Erdős Problem 1156 (second question)"
+      lean: "OMA.S_erdos_1156.main"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution (importing Erdos1156.Part3) under the exact name OMA.S_erdos_1156.main."
+
+acknowledgements: "Mathlib; lefttosolve2/open-math-agents (Apache-2.0) for the statement file (credit: @mgv27 via erdosproblems.com/1156)."
