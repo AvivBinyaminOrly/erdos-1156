@@ -29,25 +29,33 @@ sources:
       - "Huffman"
       - "Kohlmeyer"
       - "Kruer"
-    id: "hexagonmath:2611.00582v1"
+    id: "https://hexagonmath.org/pdf/2611.00582v1"
     type: paper
-    relationship: background
-    note: "Posted Nov 18, 2026 (Theorem 1.1), whose abstract states that it gives the eventual strict half-mass bound asked for in Erdős Problem 1156."
+    relationship: formalizes
+    note: >-
+      Posted Nov 18, 2026 (hexagonmath 2611.00582v1). The paper reports this eventual
+      strict half-mass bound; its Theorem 1.1 claims a stronger result. The Lean argument
+      has not been compared with the paper's. No novelty or priority is claimed.
   - title: "Erdős Problem #1156"
     type: other
     location: "https://www.erdosproblems.com/1156"
     relationship: background
     note: "Entry of the Erdős problems collection (credit: @mgv27)."
-  - title: "Left to Solve submission for Erdős Problem 1156"
-    type: original-proof
-    location: "https://github.com/lefttosolve2/open-math-agents/pull/282481"
-    relationship: other
-    note: "Submitted to Left to Solve (pending) as PR #282481 on lefttosolve2/open-math-agents (Apache-2.0). This repository splits that proof into Lean 4 modules of at most 10,000 lines and ports it from Lean 4.33.1 to Lean 4.35.0."
 
 related_formalizations:
   - id: "https://github.com/lefttosolve2/open-math-agents/pull/282481"
-    relationship: other
-    note: "Source statement (SHA-256 fc4d5a84...) and Lean 4.33.1 proof submitted to Left to Solve (pending). Challenge.lean retains the venue statement verbatim except for Lean 4 module headers."
+    relationship: adapts
+    note: >-
+      The earlier Lean development of the same proof, by the same author: one file
+      (proofs/erdos-1156.lean at PR head 75e5643db769f895498610f91d154f9da51101fc,
+      sha256 7c421718e94ab9fec046e006bc846f480c26b32bcd1d1e8a6c979bdfc98be3b8),
+      submitted to Left to Solve on Dec 13, 2026, on lefttosolve2/open-math-agents
+      (Apache-2.0). This repository splits that proof into Lean 4 modules of at most
+      10,000 lines and ports it from Lean 4.33.1 to Lean 4.35.0 (Mathlib renames,
+      main's type written out). At Left to Solve the pull request is open and was not
+      accepted when last read on Dec 16, 2026; the venue's size check rejected the
+      single file. Challenge.lean retains the venue statement verbatim except for
+      Lean 4 module headers.
 
 status:
   scope: >-

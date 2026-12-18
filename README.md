@@ -10,11 +10,11 @@ This repository formalizes only the second question (`OMA.S_erdos_1156.main`) an
 
 ## Prior Work
 
-- Howe, Huffman, Kohlmeyer, and Kruer, *"Anti-concentration of the chromatic number of a dense random graph"*, `hexagonmath 2611.00582v1` (Nov 18, 2026), whose abstract states that it gives the eventual strict half-mass bound asked for in Erdős Problem 1156.
+- Howe, Huffman, Kohlmeyer and Kruer, *"Anti-Concentration of the Chromatic Number of a Dense Random Graph"*, [hexagonmath 2611.00582v1](https://hexagonmath.org/pdf/2611.00582v1) (Nov 18, 2026), report this bound earlier; their Theorem 1.1 claims a stronger result. This repository formalizes the result in Lean; the Lean argument has not been compared with the paper's. No claim of novelty, priority or independent derivation.
 
 ## Status
 
-- **Left to Solve:** submitted to Left to Solve (pending) ([`lefttosolve2/open-math-agents#282481`](https://github.com/lefttosolve2/open-math-agents/pull/282481)).
+- **Left to Solve:** submitted as pull request #282481 (open, not accepted when last read on Dec 16, 2026) ([`lefttosolve2/open-math-agents#282481`](https://github.com/lefttosolve2/open-math-agents/pull/282481)).
 - **Toolchain:** `leanprover/lean4:v4.35.0` with Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Axioms:** `OMA.S_erdos_1156.main` depends only on `[propext, Classical.choice, Quot.sound]`.
 
